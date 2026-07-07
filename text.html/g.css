@@ -1,0 +1,107 @@
+body {
+    background-color: #1a1c1e; color: #e2e2e6;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex; flex-direction: column; justify-content: center;
+    align-items: center; height: 100vh; margin: 0; overflow: hidden;
+}
+.box {
+    background: #25282b; padding: 25px; border: 4px solid #43474c;
+    border-radius: 8px; box-shadow: 0 12px 32px rgba(0,0,0,0.7);
+    text-align: center; width: 380px; position: relative;
+}
+.hidden { display: none !important; }
+input {
+    width: 85%; padding: 12px; margin: 10px 0;
+    border: 2px solid #33373b; background: #141618;
+    color: #fff; border-radius: 4px; outline: none;
+}
+input:focus { border-color: #4caf50; }
+button {
+    width: 92%; padding: 12px; margin: 10px 0; border: none;
+    background: #4caf50; color: #fff; font-weight: bold;
+    border-radius: 4px; cursor: pointer;
+}
+button:hover { background: #43a047; }
+.job-select { display: flex; justify-content: space-between; margin: 20px 0; }
+.job-btn {
+    width: 30%; background: #33373b; border: 2px solid #43474c;
+    padding: 15px 5px; margin: 0; color: #fff; border-radius: 4px; cursor: pointer;
+}
+.job-btn.active { border-color: #4caf50; background: #45494e; }
+
+#gameLayout { display: flex; gap: 20px; position: relative; }
+#gameContainer {
+    background: #25282b; padding: 15px; border-radius: 12px;
+    border: 4px solid #33373b; box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+    position: relative;
+}
+canvas { background-color: #2b3a42; border-radius: 6px; image-rendering: pixelated; display: block; }
+
+#fadeOverlay {
+    position: absolute; top: 15px; left: 15px; 
+    width: 600px; height: 400px; 
+    background: black; opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease-in-out; border-radius: 6px; z-index: 10;
+}
+
+#ui { margin-top: 15px; background: #141618; padding: 15px; border-radius: 6px; font-size: 14px; }
+
+#statWindow {
+    background: #25282b; border: 4px solid #43474c; border-radius: 12px;
+    padding: 20px; width: 250px; font-size: 13px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.stat-row { display: flex; justify-content: space-between; align-items: center; margin: 8px 0; }
+.stat-up-btn {
+    background: #4caf50; color: white; border: none; padding: 4px 10px; 
+    font-size: 12px; font-weight: bold; border-radius: 3px; cursor: pointer; width: auto; margin: 0;
+}
+.stat-up-btn:hover { background: #43a047; }
+
+.amount-input-container {
+    display: flex; gap: 5px; margin: 8px 0; align-items: center;
+}
+.amount-input-container input {
+    flex: 1; padding: 6px; margin: 0; background: #141618;
+    border: 1px solid #43474c; color: #fff; border-radius: 4px; text-align: center; font-size: 12px;
+}
+.btn-max-stat {
+    background: #2196f3; color: white; border: none; padding: 6px 10px;
+    font-size: 11px; font-weight: bold; border-radius: 4px; cursor: pointer; width: auto; margin: 0;
+}
+.btn-max-stat:hover { background: #1e88e5; }
+
+.ui-row { display: flex; justify-content: space-between; margin-bottom: 5px; align-items: center; }
+.bar-container { background: #33373b; width: 100%; height: 10px; border-radius: 5px; overflow: hidden; margin-top: 2px; margin-bottom: 6px;}
+.bar-fill { height: 100%; width: 0%; transition: width 0.1s; }
+
+#hpBar { background: #ff5252; }
+#staminaBar { background: #ffeb3b; }
+#expBar { background: #2196f3; }
+
+.skill-status { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #33373b; font-size: 11px; text-align: left; display: flex; flex-direction: column; gap: 3px; }
+.controls-guide { text-align: center; font-size: 11px; color: #8a8f96; margin: 10px 0 0 0; line-height: 1.4; }
+
+#equipmentBox {
+    background: #141618; border: 1px solid #33373b; border-radius: 6px;
+    padding: 10px; margin-top: 12px; text-align: left;
+}
+.equip-item { display: flex; justify-content: space-between; font-size: 12px; margin: 4px 0; padding: 2px 4px; border-radius: 3px; }
+
+.btn-logout {
+    background: #e53935 !important;
+    margin-top: 15px !important;
+}
+.btn-logout:hover { background: #c62828 !important; }
+
+#loadingScreen {
+    background: #141618; width: 380px; padding: 25px;
+    border: 4px solid #43474c; border-radius: 8px; text-align: center;
+}
+.load-bar {
+    width: 100%; height: 20px; background: #33373b; 
+    border-radius: 10px; overflow: hidden; margin-top: 20px; border: 2px solid #555;
+}
+.load-fill {
+    width: 0%; height: 100%; background: linear-gradient(90deg, #4caf50, #81c784);
+    transition: width 0.05s linear;
+}
