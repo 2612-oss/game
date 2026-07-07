@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>픽셀 스쿨 RPG</title>
+    <link rel="stylesheet" href="g.css">
+</head>
+<body>
+
+    <div id="authScreen" class="box">
+        <h2 style="color: #4caf50; margin-bottom: 5px;">🏫 PIXEL SCHOOL 🏫</h2>
+        <p style="color: #8a8f96; font-size: 13px; margin-top: 0;"><b>완전 최종본</b></p>
+        <input type="text" id="username" placeholder="학생 이름 입력">
+        <input type="password" id="password" placeholder="학번 입력 (예: 10321)">
+        <button onclick="handleAuth()">교문 통과 (등교)</button>
+    </div>
+
+    <div id="createScreen" class="box hidden">
+        <h3>✨ 소속 동아리 선택 ✨</h3>
+        <div class="job-select">
+            <button class="job-btn" id="btn-warrior" onclick="selectJob('체육부', '#ff5252')">⚽<br>체육부</button>
+            <button class="job-btn" id="btn-mage" onclick="selectJob('방송부', '#00bcd4')">🎤<br>방송부</button>
+            <button class="job-btn" id="btn-thief" onclick="selectJob('선도부', '#ff9800')">🔎<br>선도부</button>
+        </div>
+        <button onclick="startLoading()">교실 입실하기</button>
+        <button class="btn-logout" onclick="goToMainMenu()">◀ 처음 화면으로</button>
+    </div>
+
+    <div id="loadingScreen" class="hidden">
+        <h3 style="color: #ffeb3b; margin-bottom: 5px;">🎒 등교하는 중...</h3>
+        <p id="loadingTip" style="color: #8a8f96; font-size: 11px; margin: 0;">가방에 실내화를 챙겼는지 확인하는 중입니다.</p>
+        <div class="load-bar">
+            <div id="loadFill" class="load-fill"></div>
+        </div>
+        <div id="loadPercent" style="font-size: 12px; margin-top: 8px; font-weight: bold; color: #4caf50;">0%</div>
+    </div>
+
+    <div id="gameScreen" class="hidden">
+        <div id="gameLayout">
+            <div id="gameContainer">
+                <div id="fadeOverlay"></div>
+                
+                <canvas id="gameCanvas" width="600" height="400"></canvas>
+                <div id="ui">
+                    <div class="ui-row">
+                        <div>🎒 <b><span id="uiName">-</span></b> 학생 (<span id="uiJob">-</span>)</div>
+                        <div><b>학년: <span id="uiLv">1</span>학년</b></div>
+                    </div>
+                    
+                    <div class="ui-row" style="font-size: 11px; color: #ff5252;"><span>❤️ 멘탈 지수 (HP)</span><span id="uiHpText">100 / 100</span></div>
+                    <div class="bar-container"><div id="hpBar" class="bar-fill"></div></div>
+
+                    <div class="ui-row" style="font-size: 11px; color: #ffeb3b;"><span>⚡ 기력 (STAMINA)</span><span id="uiStaminaText">100 / 100</span></div>
+                    <div class="bar-container"><div id="staminaBar" class="bar-fill"></div></div>
+
+                    <div class="ui-row" style="font-size: 11px; color: #2196f3;"><span>📝 학업 성취도 (EXP)</span><span id="uiExpText">0 / 100</span></div>
+                    <div class="bar-container"><div id="expBar" class="bar-fill"></div></div>
+
+                    <div id="uiSkill" class="skill-status"></div>
+                </div>
+                <p class="controls-guide">
+                    [방향키] 이동 | [Space, Z, X, C, V] 기술 사용 <br>
+                    🛡️ <b>[Shift] 대시</b>로 무적 회피 가능!
+                </p>
+            </div>
+
+            <div id="statWindow">
+                <div>
+                    <h3 style="margin-top:0; color:#ffeb3b; text-align:center; border-bottom:2px solid #33373b; padding-bottom:8px;">📊 학생 능력치</h3>
+                    
+                    <div style="font-size: 11px; color: #a5aab0; margin-bottom: 2px; text-align: left;">투자할 스탯 수량 입력:</div>
+                    <div class="amount-input-container">
+                        <input type="number" id="customStatAmount" value="1" min="1">
+                        <button class="btn-max-stat" onclick="setStatAmountToMax()">MAX</button>
+                    </div>
+
+                    <div class="stat-row" style="color:#ff9800; font-weight:bold; margin-top: 12px;">
+                        <span>보유 스탯 포인트</span>
+                        <span id="statPoints">0</span>
+                    </div>
+                    <hr style="border:1px dashed #33373b;">
+                    
+                    <div class="stat-row">
+                        <span>💪 힘 (STR) - <small>공격력</small></span>
+                        <div><span id="statStr">10</span> <button class="stat-up-btn" onclick="upgradeStat('str')">+</button></div>
+                    </div>
+                    <div class="stat-row">
+                        <span>❤️ 체력 (VIT) - <small>최대 HP</small></span>
+                        <div><span id="statVit">10</span> <button class="stat-up-btn" onclick="upgradeStat('vit')">+</button></div>
+                    </div>
+                    <div class="stat-row">
+                        <span>⚡ 스태미나 (END) - <small>최대 기력</small></span>
+                        <div><span id="statEnd">10</span> <button class="stat-up-btn" onclick="upgradeStat('end')">+</button></div>
+                    </div>
+
+                    <div id="equipmentBox">
+                        <div style="font-weight: bold; color: #ffeb3b; font-size: 11px; margin-bottom: 6px; border-bottom: 1px solid #33373b; padding-bottom: 3px;">🎽 장착 중인 전용 장비</div>
+                        <div id="equipList">
+                            <div style="color: #8a8f96; font-size: 11px;">장착된 장비 없음 (파밍 필요)</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <button class="btn-logout" onclick="goToMainMenu()">🏫 메인메뉴 이동</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="g.js"></script>
+</body>
+</html>
